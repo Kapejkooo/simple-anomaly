@@ -1,24 +1,37 @@
 # Simple Anomaly
 
-A very small game in the style of *Carrion*: you are a red blob, your tentacles grab people,
-and every person you eat makes you bigger.
+A small game in the style of *Carrion*: you are a purple blob that moves **only with its tentacles**.
+They grab the rock, pull the soft body after them and let go again behind it. Tentacles also catch people –
+the anomaly eats them, glows softly white and grows. Spikes tear pieces off it (it flashes red and white),
+and the bigger it is, the easier they hit. Every dungeon has a **hatch** (you drop in) and a hidden **vent** (the way out).
 
-**Play:** https://kapejkostudio.de/projects/simple-anomaly/ – move with WASD or the arrow keys.
+**Play:** https://kapejkostudio.de/projects/simple-anomaly/ – hold the mouse or your finger where it should crawl.
+**Project page:** https://kapejkostudio.de/showcase/assets.html
 
-![red blob with tentacles](docs/preview.png)
+![the dungeon builds itself, then the tentacles grab](docs/preview.gif)
 
-I wrote it for people who are just starting with programming, so it stays as simple as possible:
+## How the dungeon is made
 
-- **4 small classes:** `Game`, `Anomaly`, `Tentacle`, `Person`
-- only numbers, booleans and arrays – no libraries, no build step
-- every line has a comment that says what it does
-- about 230 lines in `anomaly.js`
+Every level is built in front of you, step by step, with **binary space partition** (like in many roguelikes):
 
-## Ideas to try yourself
+1. **Split** – cut the area in two, cut the halves again, and again, until the parts are small.
+2. **Carve rooms** – carve one room into every small part.
+3. **Link corridors** – walk back up the cuts and join the two sides of every cut with a corridor, so every room can be reached.
 
-1. Change `PEOPLE_COUNT` or `START_SIZE` at the top of `anomaly.js`.
-2. Give the people a second colour when they are very close.
-3. Add walls: a `Wall` class with `x, y, width, height`, and stop the blob when it touches one.
-4. Make the blob slower when it gets big.
+The vent goes into the room that is the longest walk away from the hatch. Each level is a bit bigger and has more spikes.
+
+## How it moves
+
+- Each tentacle shoots a few rays towards where you want to go and grabs the best rock it hits.
+- Tentacles in front pull the body, the ones behind push off; a tentacle that is left behind lets go and grabs again further ahead.
+- No tentacle holds anything? Then it falls.
+- The body is a soft blob: 20 points around it stretch where it moves and bulge towards its tentacles.
+
+## Code
+
+One file, `anomaly.js`, plain JavaScript and canvas, no libraries, no build step. One class per job:
+`Level` (builds and draws a dungeon), `Person`, `Particles`, `Arm` (one tentacle), `Anomaly`, `Game`.
+
+Ideas to try: change `MIN_R` / `MAX_R` at the top, give the people a way to fight back, or add a second kind of trap.
 
 MIT licence – Kacper Nowochodzki

@@ -2,20 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simple Anomaly – Kapejko Studios</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simple Anomaly – endless dungeon · Kapejko Studio</title>
+<meta name="description" content="A tiny Carrion-like game: crawl along walls as a purple anomaly, eat villagers, grow – and mind the spikes. Endless dungeon, open source.">
 <style>
-  body { margin: 0; background: #0b0c0f; color: #ddd; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-  canvas { width: 100%; max-width: 640px; border: 1px solid #333; image-rendering: pixelated; }
-  p { max-width: 640px; color: #999; font-size: 14px; }
-  a { color: #e0b573; }
+  @font-face { font-family: "Silkscreen"; font-weight: 700; font-display: swap; src: local("Silkscreen"); }
+  html, body { margin: 0; height: 100%; background: #07080d; color: #e9e6f2; font: 14px system-ui, sans-serif; overflow: hidden; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #0b0b12; border-bottom: 2px solid #1f2533; flex-wrap: wrap; }
+  header b { font: 700 15px "Silkscreen", monospace; color: #a678ff; letter-spacing: .03em; }
+  header span { color: #8a8fa0; font-size: 12.5px; flex: 1; min-width: 160px; }
+  header a { color: #e0b573; text-decoration: none; border: 2px solid #2a3142; padding: 3px 9px; font-size: 13px; }
+  header a:hover { border-color: #e0b573; }
+  #wrap { flex: 1; position: relative; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+  canvas { image-rendering: pixelated; touch-action: none; cursor: crosshair; display: block; position: absolute; inset: 0; margin: auto; }
+  body.embed header { display: none; }
 </style>
 </head>
 <body>
-  <h1>Simple Anomaly</h1>
-  <canvas id="game" width="640" height="400"></canvas>
-  <p>Move with <b>WASD</b> or the <b>arrow keys</b>. Your tentacles grab people nearby – every person you eat makes you bigger.</p>
-  <p><a href="anomaly.js">Read the code</a> (every line is commented) · <a href="https://github.com/Kapejkooo/simple-anomaly">GitHub</a> · <a href="/projects.html">← Projects</a></p>
-  <script src="anomaly.js"></script>
+  <header>
+    <b>Simple Anomaly</b>
+    <span>Hold the mouse / your finger where it should crawl – its tentacles grab the rock and pull it there. Eat people, grow, mind the spikes, find the vent.</span>
+    <a href="https://kapejkostudio.de/showcase/assets.html">Project page</a><a href="anomaly.js">Code</a>
+  </header>
+  <div id="wrap"><canvas id="game" aria-label="Simple Anomaly game"></canvas></div>
+  <script>if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');</script>
+  <script src="anomaly.js?v=3"></script>
 </body>
 </html>
